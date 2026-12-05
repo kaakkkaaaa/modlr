@@ -39,7 +39,9 @@ manual/
 | 6 | [Pointers](p06_pointers/README.md) | 14 | 0 | [ ] |
 | 7 | [Advanced functions](p07_functions/README.md) | 14 | 0 | [ ] |
 | 8 | [Python and C interop](p08_interop/README.md) | 14 | 0 | [ ] |
-| | **Total** | **112** | **0** | |
+| 9 | [The standard library](p09_stdlib/README.md) | 14 | 0 | [ ] |
+| 10 | [GPU programming](p10_gpu/README.md) | 14 | 0 | [ ] |
+| | **Total** | **140** | **0** | |
 
 Tick steps in each part's README, then update the Done column here.
 

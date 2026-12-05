@@ -145,9 +145,9 @@ p08 downloads `station_reports.txt` into `src/downloads/` on its first run, so i
 
 ## Mojo Manual Guides
 
-Study notes for the Mojo **1.2.0** manual, one file per step. The environment (`manual/pixi.toml`) pins `mojo = "1.2.*"` and adds Python 3.12 and NumPy for Part 8, where Mojo calls Python. [manual/README.md](manual/README.md) is the progress table for all eight parts. Each part folder has its own README with the step checklist, goals, and checkpoint questions.
+Study notes for the Mojo **1.2.0** manual, one file per step. The environment (`manual/pixi.toml`) pins `mojo = "1.2.*"` and adds Python 3.12 and NumPy for Part 8, where Mojo calls Python. [manual/README.md](manual/README.md) is the progress table for all ten parts. Each part folder has its own README with the step checklist, goals, and checkpoint questions.
 
-Part 1 is the only part with programs so far: `s01_hello.mojo` through `s12_functions.mojo`. Those files are small programs you can run, covering `main`, `var` and `comptime`, numbers, SIMD, strings, tuples, `Array` and `List`, `Dict`, `Set`, `Optional`, operators, loops, `match`, and function arguments. Steps 1.13–1.14 (raising, and a closing exercise) are still unwritten. Parts 2–8 are checklists waiting for the same treatment: structs and traits, ownership, lifecycle, metaprogramming, pointers, advanced functions, and Python/C interop.
+Part 1 is the only part with programs so far: `s01_hello.mojo` through `s12_functions.mojo`. Those files are small programs you can run, covering `main`, `var` and `comptime`, numbers, SIMD, strings, tuples, `Array` and `List`, `Dict`, `Set`, `Optional`, operators, loops, `match`, and function arguments. Steps 1.13–1.14 (raising, and a closing exercise) are still unwritten. Parts 2–10 are checklists waiting for the same treatment: structs and traits, ownership, lifecycle, metaprogramming, pointers, advanced functions, Python/C interop, the standard library, and GPU programming. Part 10 also needs the `max` package (`pixi add "max=26.7.*"`).
 
 ```bash
 cd manual
@@ -167,6 +167,8 @@ pixi run mojo build p01_basics/s01_hello.mojo -o build/hello  # build a binary
 | [p06_pointers](manual/p06_pointers/) | Pointers | Checklist only |
 | [p07_functions](manual/p07_functions/) | Advanced functions | Checklist only |
 | [p08_interop](manual/p08_interop/) | Python and C interop | Checklist only |
+| [p09_stdlib](manual/p09_stdlib/) | The standard library | Checklist only |
+| [p10_gpu](manual/p10_gpu/) | GPU programming | Checklist only |
 
 <details>
 <summary>Part 1 files</summary>
