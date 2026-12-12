@@ -11,7 +11,7 @@ Mojo is worth learning because a program can grow from a short example into a ke
 | Track | Source | Mojo | Status |
 |---|---|---|---|
 | [problems/](#gpu-puzzles) | [Mojo GPU Puzzles](https://puzzles.modular.com/) | 1.2.0 | p01–p14 written, p15 not started |
-| [advent-of-code/](#advent-of-mojo) | [Advent of Mojo](https://advent.mojolang.org/) | 1.2.0 | Chapters 1–8 |
+| [advent-of-code/](#advent-of-mojo) | [Advent of Mojo](https://advent.mojolang.org/) | 1.2.0 | Chapters 1–11 |
 | [manual/](#mojo-manual-guides) | [Mojo manual](https://mojolang.org/docs/manual/) | 1.2.0 | Part 1 through step 1.12 |
 | [blog/](#blog) | Posts updated for Mojo 1.2.0 | 1.2.0 | SIMD matrix multiply, parallel axis sums |
 
@@ -130,8 +130,11 @@ Guided notes for [Advent of Mojo](https://advent.mojolang.org/), a short course 
 | [p06 - Parse text into typed data](<advent-of-code/p06 - Parse text into typed data/>) | `parse_text.mojo` | Split lines into fields and parse temperatures as `Float64` |
 | [p07 - Pull numbers from text](<advent-of-code/p07 - Pull numbers from text/>) | `pull_numbers_from_text.mojo` | Scan digit runs, keep the day numbers, parse one signed decimal |
 | [p08 - Count and look up values](<advent-of-code/p08 - Count and look up values/>) | `count_and_look_up_values.mojo` | Count with `Dict`, test membership with `Set`, key by `(station, day)` |
+| [p09 - Sort and summarize values](<advent-of-code/p09 - Sort and summarize values/>) | `sort_and_summarize_values.mojo` | Sort a copy, average, filter, zip labels back on, one-pass min and max |
+| [p10 - Work with grids](<advent-of-code/p10 - Work with grids/>) | `work_with_grids.mojo` | Flat row-major grid, neighborhood search, mark the cool spots |
+| [p11 - Reuse your code](<advent-of-code/p11 - Reuse your code/>) | `toolkit/__init__.mojo`, `test.mojo` | Package a toolkit, default arguments, compose the calls |
 
-Install the shared environment once from `advent-of-code`. Chapters p04–p08 open `src/downloads/` relative to the current directory, so run each of those programs from its own chapter folder:
+Install the shared environment once from `advent-of-code`. Chapters p04–p10 open `src/downloads/` relative to the current directory, so run each of those programs from its own chapter folder:
 
 ```bash
 cd advent-of-code
@@ -141,7 +144,7 @@ cd "p08 - Count and look up values"
 pixi run --manifest-path ../pixi.toml mojo count_and_look_up_values.mojo
 ```
 
-p08 downloads `station_reports.txt` into `src/downloads/` on its first run, so it needs network access.
+p08 and p09 download `station_reports.txt`, and p10 downloads `grid_temps.txt`, into `src/downloads/` on the first run, so those programs need network access. p11 precompiles `toolkit` and runs `test.mojo` from its own folder.
 
 ## Mojo Manual Guides
 
