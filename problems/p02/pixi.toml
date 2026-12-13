@@ -43,3 +43,15 @@ cmd = """
 colab upload -s mojo {{ file }} /content/{{ file }} &&
 echo '!mojo run /content/{{ file }}' | colab exec -s mojo
 """
+
+# --- Kaggle GPU workflow (free T4, about 30 GPU hours a week) ---------------
+# Each run is a batch job: a fresh Kaggle machine boots, installs Mojo, runs
+# the file and shuts down, so there is nothing to start or stop.
+# The Kaggle CLI comes from `pixi exec`: one small cached environment
+# shared by every folder, so it is not part of this project.
+#    pixi run kaggle-run                   (p02.mojo)
+#    pixi run kaggle-run other.mojo
+#    pixi run kaggle-run p02.mojo --flag   (program arguments go after the file)
+[tasks.kaggle-run]
+args = [{ arg = "file", default = "p02.mojo" }, { arg = "flags", default = "" }]
+cmd = "pixi exec --spec python=3.12 --spec kaggle=2.2.5 --spec six python ../kaggle_run.py {{ file }} {{ flags }}"
