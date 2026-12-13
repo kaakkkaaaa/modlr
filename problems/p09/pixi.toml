@@ -55,3 +55,20 @@ echo '!mojo run /content/{{ file }}' | colab exec -s mojo
 [tasks.kaggle-run]
 args = [{ arg = "file", default = "p09.mojo" }, { arg = "flags", default = "" }]
 cmd = "pixi exec --spec python=3.12 --spec kaggle=2.2.5 --spec six python ../kaggle_run.py {{ file }} {{ flags }}"
+
+# Check on Kaggle without running anything: lists runs still queued or
+# running (flags ones that look stuck) and the GPU hours left this week.
+# Kaggle's API cannot stop a run: stop stuck ones on kaggle.com.
+#    pixi run kaggle-status
+[tasks.kaggle-status]
+cmd = "pixi exec --spec python=3.12 --spec kaggle=2.2.5 --spec six python ../kaggle_run.py --status"
+
+# Run the file under NVIDIA compute-sanitizer on a Kaggle T4 (builds it with
+# `mojo build` first). memcheck finds out-of-bounds and invalid memory access.
+# Pick another tool with SANITIZER=racecheck | synccheck | initcheck.
+#    pixi run kaggle-compute-sanitizer                     (p09.mojo, memcheck)
+#    pixi run kaggle-compute-sanitizer p09.mojo --flag
+#    SANITIZER=racecheck pixi run kaggle-compute-sanitizer
+[tasks.kaggle-compute-sanitizer]
+args = [{ arg = "file", default = "p09.mojo" }, { arg = "flags", default = "" }]
+cmd = "pixi exec --spec python=3.12 --spec kaggle=2.2.5 --spec six python ../kaggle_run.py --sanitize {{ file }} {{ flags }}"
