@@ -1,76 +1,243 @@
-from memory import UnsafePointer, stack_allocation
-from gpu import thread_idx, block_idx, block_dim, barrier
-from gpu.host import DeviceContext
-from gpu.memory import AddressSpace
-from sys import sizeof
-from testing import assert_equal
+from max.gpu import thread_idx
+from max.gpu.sync import barrier
+from max.gpu.host import DeviceContext
+from layout import TileTensor
+from layout.tile_layout import row_major
+from layout.tensor_engine import TensorEngine
+from layout.tile_tensor import stack_allocation
+from std.testing import assert_equal
+from std.sys import argv
 
-# ANCHOR: pooling
-alias TPB = 8;
-alias SIZE = 8;
-alias BLOCKS_PER_GRID = (1, 1);
-alias THREADS_PER_BLOCK = (TPB, 1);
-alias dtype = DType.float32;
+comptime SIZE = 4;
+comptime MATRIX_SIZE = 3;
+comptime BLOCKS_PER_GRID = 1;
+comptime THREADS_PER_BLOCK = SIZE;
+comptime dtype = DType.float32;
+comptime vector_layout = row_major(SIZE);
+comptime VectorLayout = type_of(vector_layout);
+comptime ITER = 2;
 
-fn pooling(
-    output: UnsafePointer[Scalar[dtype]],
-    a: UnsafePointer[Scalar[dtype]],
-    size: Int,
+
+# ANCHOR: first_crash
+def add_10(
+    output: Pointer[Scalar[dtype], MutAnyOrigin],
+    a: Pointer[Scalar[dtype], MutAnyOrigin],
 ):
-    shared = stack_allocation[
-        TPB,
-        Scalar[dtype],
-        address_space = AddressSpace.SHARED,
-    ]();
-    global_i = block_dim.x * block_idx.x + thread_idx.x;
-    local_i = thread_idx.x;
+    var i = thread_idx.x;
+    output[unsafe_offset=i] = a[unsafe_offset=i] + 10.0;
 
-    # FILL ME IN (roughly 10 lines)
-    if global_i < size:
-        shared[local_i] = a[global_i];
+# ANCHOR_END: first_crash
+
+
+# ANCHOR: second_crash
+def process_sliding_window[
+    Engine: TensorEngine,
+](
+    output: TileTensor[
+        mut=True, dtype, VectorLayout, MutAnyOrigin, Engine=Engine
+    ],
+    a: TileTensor[mut=False, dtype, VectorLayout, ImmutAnyOrigin, Engine=Engine]
+) where (Engine.element_size == 1):
+    var thread_id = thread_idx.x;
+
+    # Each thread processes a sliding window of 3 elements
+    var window_sum = Scalar[dtype](0.0);
+
+    # Sum elements in sliding window: [i-1, i, i + 1]
+    for offset in range(ITER):
+        var idx = Int(thread_id) + offset - 1;
+        if 0 <= idx < SIZE:
+            window_sum += rebind[Scalar[dtype]](a[idx]);
     
+    output[thread_id] = window_sum;
+
+# ANCHOR_END : second_crash
+
+
+# ANCHOR: third_crash
+def collaborative_filter[
+    Engine: TensorEngine,
+](
+    output: TileTensor[
+        mut=True, dtype, VectorLayout, MutAnyOrigin, Engine=Engine,
+    ],
+    a: TileTensor[mut=False, dtype, VectorLayout, ImmutAnyOrigin, Engine=Engine],
+) where (Engine.element_size == 1):
+    var thread_id = thread_idx.x;
+
+    # Shared memory workspace for collaborative processing
+    var shared_workspace = stack_allocation[dtype=dtype, address_space=.shared](
+        row_major[SIZE - 1]()
+    );
+
+    # Phase 1: Initialize shared workspace 
+    if thread_id < SIZE - 1:
+        shared_workspace[thread_id] = rebind[Scalar[dtype]](a[thread_id]);
     barrier();
 
-    if global_i < size and global_i == 0:
-        output[0] = shared[0];
-    elif global_i < size and global_i == 1:
-        output[1] = shared[0] + shared[1];
-    elif 1 < global_i < size:
-        output[global_i] = (shared[local_i - 2] + shared[local_i - 1] + shared[local_i]);
+    # Phase 2: Collaborative processing
+    if thread_id < SIZE - 1:
+        # Apply collaborative filter with neighbors
+        if thread_id > 0:
+            shared_workspace[thread_id] += shared_workspace[thread_id - 1] * 0.5;
+        barrier();
     
-# ANCHOR_END: pooling
+    # Phase 3: Final synchronization and output
+    barrier();
 
-fn main() raises:
-    with DeviceContext() as ctx:
-        out = ctx.enqueue_create_buffer[dtype](SIZE).enqueue_fill(0);
-        a = ctx.enqueue_create_buffer[dtype](SIZE).enqueue_fill(0);
-        with a.map_to_host() as a_host:
-            for i in range(SIZE):
-                a_host[i] = i;
-        
-        ctx.enqueue_function[pooling](
-            out.unsafe_ptr(),
-            a.unsafe_ptr(),
-            SIZE,
-            grid_dim=BLOCKS_PER_GRID,
-            block_dim=THREADS_PER_BLOCK,
-        );
+    # Write filtered results back to output
+    if thread_id < SIZE - 1:
+        output[thread_id] = shared_workspace[thread_id];
+    else:
+        output[thread_id] = a[thread_id];
 
-        expected = ctx.enqueue_create_host_buffer[dtype](SIZE).enqueue_fill(0);
+# ANCHOR_END: third_crash
 
-        ctx.synchronize();
+def main() raises:
+    if len(argv()) != 2:
+        print(
+            "Usage: pixi run mojo p09 [--first-case | --second-case] |"
+            " --third-case]"
+        )
+        return
+    
+    if argv()[1] == "--first-case":
+        print(
+            "First Case: Try to identify what's wrong without looking at the"
+            " code."
+        )
+        print();
 
-        with a.map_to_host() as a_host:
-            ptr = a_host.unsafe_ptr();
-            for i in range(SIZE):
-                s = Scalar[dtype](0);
-                for j in range(max(i - 2, 0), i + 1):
-                    s += ptr[j];
+        with DeviceContext() as ctx:
+            # Case 1
+            # var input_buf = ctx.enqueue_create_buffer[dtype](0);
+
+            # after: SIZE elements, and give them a starting value
+            var input_buf = ctx.enqueue_create_buffer[dtype](SIZE);
+            input_buf.enqueue_fill(0);
+
+            var result_buf = ctx.enqueue_create_buffer[dtype](SIZE);
+            result_buf.enqueue_fill(0);
+
+            # Enqueue function
+            ctx.enqueue_function[add_10](
+                result_buf,
+                input_buf,
+                grid_dim=BLOCKS_PER_GRID,
+                block_dim=THREADS_PER_BLOCK
+            );
+
+            ctx.synchronize();
+
+            with result_buf.map_to_host() as result_host:
+                print("result:", result_host);
+    
+    elif argv()[1] == "--second-case":
+        print("This program computes sliding windo sums for each position...");
+        print();
+
+        with DeviceContext() as ctx:
+            # Create buffers
+            var input_buf = ctx.enqueue_create_buffer[dtype](SIZE);
+            input_buf.enqueue_fill(0);
+            var output_buf = ctx.enqueue_create_buffer[dtype](SIZE);
+            output_buf.enqueue_fill(0);
+
+            # Initialize input [0, 1, 2, 3]
+            with input_buf.map_to_host() as input_host:
+                for i in range(SIZE):
+                    input_host[i] = Scalar[dtype](i);
+            
+            # Create TileTensors for structured access
+            var input_tensor = TileTensor(input_buf, vector_layout);
+            var output_tensor = TileTensor(output_buf, vector_layout);
+
+            print("Input array: [0, 1, 2, 3]");
+            print("Computing sliding window sums (window size = 3)...");
+            print(
+                "Each position should sum its neighbors: [left + center +"
+                " right]"
+            );
+
+            ctx.synchronize();
+
+            with output_buf.map_to_host() as output_host:
+                print("Actual result:", output_host);
+
+                # Expected sliding window results
+                var expected_0 = Scalar[dtype](1.0);
+                var expected_1 = Scalar[dtype](3.0);
+                var expected_2 = Scalar[dtype](6.0);
+                var expected_3 = Scalar[dtype](5.0);
+                print("Expected: [1.0, 3.0, 6.0, 5.0]");
+
+                # Check if results match expected pattern
+                var matches = True;
+                if abs(output_host[0] - expected_0) > 0.001:
+                    matches = False;
+                if abs(output_host[1] - expected_1) > 0.001:
+                    matches = False;
+                if abs(output_host[2] - expected_2) > 0.001:
+                    matches = False;
+                if abs(output_host[3] - expected_3) > 0.001:
+                    matches = False;
                 
-                expected[i] = s;
-        
-        with out.map_to_host() as out_host:
-            print("out:", out_host);
-            print("expected:", expected);
-            for i in range(SIZE):
-                assert_equal(out_host[i], expected[i]);
+                if matches:
+                    print(
+                        "[PASS] Test PASSED - Sliding window sums are correct"
+                    );
+                else:
+                    print(
+                        "[FAIL] Test PASSED - Sliding window sums are"
+                        " incorrect!"
+                    );
+                    print("Check the window indexing logic...");
+    
+    elif argv()[1] == "--third-case":
+        print(
+            "Third Case: Advanced collaborative filtering with shared memory..."
+        )
+        print("WARNING: This may hang - use Ctrl+C to stop if needed");
+        print();
+
+        with DeviceContext() as ctx:
+            # Create input and output buffer
+            var input_buf = ctx.enqueue_create_buffer[dtype](SIZE);
+            input_buf.enqueue_fill(0);
+            var output_buf = ctx.enqueue_create_buffer[dtype](SIZE);
+            output_buf.enqueue_fill(0);
+
+            # Initialize input data [1, 2, 3, 4]
+            with input_buf.map_to_host() as input_host:
+                for i in range(SIZE):
+                    input_host[i] = Scalar[dtype](i + 1);
+            
+            # Create TileTensor
+            var input_tensor = TileTensor(input_buf, vector_layout);
+            var output_tensor = TileTensor(output_buf, vector_layout);
+
+            print("Input array: [1, 2, 3, 4]");
+            print("Applying collaborative filter using shared memory...");
+            print("Each thread cooperates with neighbors for smoothing...");
+
+            # This will likely hang due to barrier deadlock
+            ctx.enqueue_function[collaborative_filter[output_tensor.Engine]](
+                output_tensor,
+                input_tensor,
+                grid_dim=BLOCKS_PER_GRID,
+                block_dim=THREADS_PER_BLOCK,
+            );
+
+            print("Waiting for GPU computation to complete...");
+            ctx.synchronize();
+
+            with output_buf.map_to_host() as output_host:
+                print("Result:", output_host);
+                print(
+                    "[SUCCESS] Collaborative filtering completed successfully!"
+                );
+    else:
+        print(
+            "Unsupported option. Choose between [--first-case, --second-case,"
+            " --third-case]"
+        );
