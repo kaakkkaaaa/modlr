@@ -1,4 +1,4 @@
-# Puzzle 09: Three GPU crashes
+# Puzzle 09: GPU Debugging Workflow
 
 Three small GPU programs, each selected with a flag. The first writes through a buffer, the second is a sliding-window sum, and the third is a shared-memory filter. Each one is arranged so a run shows a different kind of failure: a buffer that used to have no elements, a kernel that is never launched, and a `barrier()` that not every thread can reach.
 
