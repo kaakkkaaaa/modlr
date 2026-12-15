@@ -106,7 +106,7 @@ pixi run mojo p14-tiled-matmul.mojo
 | [p06](problems/p06/) | One block grid | `p06.mojo` |
 | [p07](problems/p07/) | 2D block grid | `p07.mojo`, `p07-layout-tensor.mojo` |
 | [p08](problems/p08/) | Shared memory | `p08.mojo` |
-| [p09](problems/p09/) | Pooling, including a 2D kernel | `p09.mojo`, `p09-layout-tensor.mojo`, `p09-pooling-2d-pt*.mojo` |
+| [p09](problems/p09/) | Three GPU crash examples | `p09.mojo` |
 | [p10](problems/p10/) | Dot product | `p10.mojo`, `p10-layout-tensor.mojo` |
 | [p11](problems/p11/) | 1D and 2D convolution, including block boundaries | `p11.mojo`, `p11-conv*.mojo`, `p11-block-boundary.mojo` |
 | [p12](problems/p12/) | Prefix sum: local phase and across block boundaries | `p12.mojo`, `p12-block-boundary.mojo` |
