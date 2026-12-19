@@ -1,4 +1,4 @@
-def show(label: StaticString, s: StringSlice):
+def show(label: StaticString, s: StringSpan):
     print(
         label,
         "bytes=", s.byte_length(),
@@ -22,7 +22,7 @@ def main():
 
     # Indexing is explicit about units
     var word = "café";
-    print(word[byte=0]);            # first byte, as a StringSlice
+    print(word[byte=0]);            # first byte, as a StringSpan
     print(word[codepoint=3]);       # fourth codepoint: café -> é
     print(word[codepoint=0:3]);     # first 3 codepoints: café -> caf
 
@@ -58,8 +58,9 @@ Mojo is fast.""";
     print(csv.upper(), csv.find("b"), "b" in csv, csv.startswith("a"));
     print("ha" * 3, "Zebra" < "ant");
 
-
-
-
-
-
+    # Searching: find() and rfind() return Optional[Int] byte offsets
+    var path = "src/app/main.mojo";
+    print(path.find("/"), path.rfind("/"), path.find("?"));
+    if case .some(slash) = path.rfind("/"):
+        print(path[byte=slash + 1:]);
+    print(path.find("?") == -1);
