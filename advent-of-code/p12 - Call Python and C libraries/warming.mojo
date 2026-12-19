@@ -63,3 +63,28 @@ def main() raises:
         print(t"Warming?:    {truth_string(slope > 0)}");  # Yes
     except:
         print("numpy not found. Add it with `pixi add numpy`.");
+
+
+    try:
+        var blas = OwnedDLHandle(
+            "/System/Library/Frameworks/Accelerate.framework/Accelerate"
+        );
+
+        # unsafe_ptr() carries the list's element origin, not the list value.
+        comptime origin = origin_of(readings)._get_owned_interior["element"];
+
+        # cblas_dasum(count, x, stride) sums |x| in one C call
+        var dasum = blas.borrow().get_function[
+            def(
+                c_int, Pointer[c_double, origin], c_int,
+            ) thin abi(.c) -> c_double
+        ]("cblas_dasum");
+
+        var total = dasum(c_int(len(readings)), readings.unsafe_ptr(), c_int(1));
+        var mean = total / Float64(len(readings));
+
+        # Every Station 3 reading is below zero, so the magnitude sum
+        # negates back to the real mean
+        print(t"Season mean: {round(-mean, 2)}");
+    except:
+        print("BLAS not found.");
