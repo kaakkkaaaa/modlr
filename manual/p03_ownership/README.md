@@ -21,20 +21,21 @@ Guide: [Part 3](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-3)
 
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
-| [ ] | 3.1 | Why ownership: stack, heap, and who frees memory | `s01_ownership_stack_heap.mojo` |
-| [ ] | 3.2 | Value semantics: copies are independent | `s02_value_semantics_copies.mojo` |
-| [ ] | 3.3 | Copy or transfer: `ImplicitlyCopyable`, `.copy()`, and `^` | `s03_copy_transfer_implicitlycopyable.mojo` |
-| [ ] | 3.4 | Argument conventions at a glance | `s04_argument_conventions.mojo` |
-| [ ] | 3.5 | The default: immutable references | `s05_default_immutable_references.mojo` |
-| [ ] | 3.6 | `mut`: changing the caller's value | `s06_mut_changing_caller.mojo` |
-| [ ] | 3.7 | Argument exclusivity: no aliasing of `mut` | `s07_argument_exclusivity_no.mojo` |
-| [ ] | 3.8 | `var` arguments and the `^` transfer sigil | `s08_var_arguments_transfer.mojo` |
-| [ ] | 3.9 | Destruction at last use (ASAP) | `s09_destruction_last_use.mojo` |
-| [ ] | 3.10 | `out` and `deinit`: initializing and consuming | `s10_out_deinit_initializing.mojo` |
-| [ ] | 3.11 | Reference bindings with `ref` | `s11_reference_bindings_ref.mojo` |
-| [ ] | 3.12 | Origins: how the compiler tracks references | `s12_origins_compiler_tracks.mojo` |
-| [ ] | 3.13 | `ref` arguments and `ref` return values | `s13_ref_arguments_ref.mojo` |
-| [ ] | 3.14 | Common ownership errors and how to read them | `s14_common_ownership_errors.mojo` |
+| [ ] | 3.1 | Why ownership: stack, heap, and who frees memory | `s01_stack_heap.mojo` |
+| [ ] | 3.2 | Value semantics: copies are independent | `s02_value_semantics.mojo` |
+| [ ] | 3.3 | Copy or transfer: `ImplicitlyCopyable`, `.copy()`, and `^` | `s03_copy_or_transfer.mojo` |
+| [ ] | 3.4 | Argument conventions at a glance | `s04_conventions.mojo` |
+| [ ] | 3.5 | The default: immutable references | `s05_immutable_refs.mojo` |
+| [ ] | 3.6 | `mut`: changing the caller's value | `s06_mut.mojo` |
+| [ ] | 3.7 | Argument exclusivity: no aliasing of `mut` | `s07_exclusivity.mojo` |
+| [ ] | 3.8 | `var` arguments and the `^` transfer sigil | `s08_var_transfer.mojo` |
+| [ ] | 3.9 | Destruction at last use (ASAP) | `s09_asap_destruction.mojo` |
+| [ ] | 3.10 | `out` and `deinit`: initializing and consuming | `s10_out_deinit.mojo` |
+| [ ] | 3.11 | Reference bindings with `ref` | `s11_ref_bindings.mojo` |
+| [ ] | 3.12 | Origins: how the compiler tracks references | `s12_origins.mojo` |
+| [ ] | 3.13 | Interior origins: mutation invalidates references | `s13_interior_origins.mojo` |
+| [ ] | 3.14 | `ref` arguments and `ref` return values | `s14_ref_args_returns.mojo` |
+| [ ] | 3.15 | Common ownership errors and how to read them | `s15_common_errors.mojo` |
 
 File names are suggestions. Keep them as valid identifiers (letters, digits, `_`, no leading digit) so they stay importable.
 

@@ -19,20 +19,20 @@ Guide: [Part 6](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-6)
 
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
-| [ ] | 6.1 | What a pointer is, and why you rarely need one | `s01_pointer_rarely_need.mojo` |
-| [ ] | 6.2 | Vocabulary and the pointer-type map | `s02_vocabulary_pointer_type.mojo` |
-| [ ] | 6.3 | Safe pointers: `Pointer(to=)` and origins | `s03_safe_pointers_pointer.mojo` |
-| [ ] | 6.4 | `OwnedPointer`: one owner on the heap | `s04_ownedpointer_one_owner.mojo` |
-| [ ] | 6.5 | `ArcPointer`: shared ownership with a reference count | `s05_arcpointer_shared_ownership.mojo` |
-| [ ] | 6.6 | Manual memory: the five-stage lifecycle | `s06_manual_memory_five.mojo` |
-| [ ] | 6.7 | Initialized vs uninitialized: the rules that prevent undefined behavior | `s07_initialized_uninitialized_rules.mojo` |
-| [ ] | 6.8 | Storing multiple values | `s08_storing_multiple_values.mojo` |
-| [ ] | 6.9 | More allocation patterns: `ThinAllocation`, errors, and `unsafe_leak` | `s09_allocation_patterns_thinallocation.mojo` |
-| [ ] | 6.10 | Nullability with `Optional[Pointer[...]]` | `s10_nullability_optional_pointer.mojo` |
-| [ ] | 6.11 | Foreign pointers, opaque pointers, and bitcasting | `s11_foreign_pointers_opaque.mojo` |
-| [ ] | 6.12 | SIMD loads and stores through pointers | `s12_simd_loads_stores.mojo` |
-| [ ] | 6.13 | Worked example: a self-referential linked list | `s13_worked_example_self.mojo` |
-| [ ] | 6.14 | Safety checklist and old-code translation | `s14_safety_checklist_old.mojo` |
+| [ ] | 6.1 | What a pointer is, and why you rarely need one | `s01_why_pointers.mojo` |
+| [ ] | 6.2 | Vocabulary and the pointer-type map | `s02_pointer_map.mojo` |
+| [ ] | 6.3 | Safe pointers: `Pointer(to=)` and origins | `s03_safe_pointer.mojo` |
+| [ ] | 6.4 | `OwnedPointer`: one owner on the heap | `s04_owned_pointer.mojo` |
+| [ ] | 6.5 | `ArcPointer`: shared ownership with a reference count | `s05_arc_pointer.mojo` |
+| [ ] | 6.6 | Manual memory: the five-stage lifecycle | `s06_manual_memory.mojo` |
+| [ ] | 6.7 | Initialized vs uninitialized: the rules that prevent undefined behavior | `s07_init_uninit.mojo` |
+| [ ] | 6.8 | Storing multiple values | `s08_multiple_values.mojo` |
+| [ ] | 6.9 | More allocation patterns: `ThinAllocation`, errors, and `unsafe_leak` | `s09_allocation_patterns.mojo` |
+| [ ] | 6.10 | Nullability with `Optional[Pointer[...]]` | `s10_optional_pointer.mojo` |
+| [ ] | 6.11 | Foreign pointers, opaque pointers, and bitcasting | `s11_opaque_bitcast.mojo` |
+| [ ] | 6.12 | SIMD loads and stores through pointers | `s12_simd_load_store.mojo` |
+| [ ] | 6.13 | Worked example: a self-referential linked list | `s13_project_linked_list.mojo` |
+| [ ] | 6.14 | Safety checklist and old-code translation | `s14_safety_checklist.mojo` |
 
 File names are suggestions. Keep them as valid identifiers (letters, digits, `_`, no leading digit) so they stay importable.
 

@@ -21,19 +21,22 @@ Guide: [Part 2](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-2)
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
 | [ ] | 2.1 | Your first struct | `s01_first_struct.mojo` |
-| [ ] | 2.2 | `@fieldwise_init`, traits in parentheses, and copying | `s02_fieldwise_init_traits.mojo` |
-| [ ] | 2.3 | Methods, `mut self`, static methods and `comptime` members | `s03_methods_mut_self.mojo` |
-| [ ] | 2.4 | Structs compared to Python classes | `s04_structs_compared_python.mojo` |
-| [ ] | 2.5 | Special methods: printing and arithmetic operators | `s05_special_methods_printing.mojo` |
-| [ ] | 2.6 | Comparisons, truthiness and subscripts | `s06_comparisons_truthiness_subscripts.mojo` |
-| [ ] | 2.7 | Traits: contracts and generic functions | `s07_traits_contracts_generic.mojo` |
-| [ ] | 2.8 | Default implementations and trait composition with `&` | `s08_default_implementations_trait.mojo` |
-| [ ] | 2.9 | Raising and handling errors | `s09_raising_handling_errors.mojo` |
-| [ ] | 2.10 | Typed errors and multiple error conditions | `s10_typed_errors_multiple.mojo` |
-| [ ] | 2.11 | `Never`, parametric raises, and mixing error styles | `s11_never_parametric_raises.mojo` |
-| [ ] | 2.12 | Context managers | `s12_context_managers.mojo` |
-| [ ] | 2.13 | Modules and packages | `s13_modules_packages.mojo` |
-| [ ] | 2.14 | Writing and running tests | `s14_writing_running_tests.mojo` |
+| [ ] | 2.2 | `@fieldwise_init`, traits in parentheses, and copying | `s02_fieldwise_init.mojo` |
+| [ ] | 2.3 | Methods, `mut self`, static methods and `comptime` members | `s03_methods.mojo` |
+| [ ] | 2.4 | Structs compared to Python classes | `s04_vs_python_class.mojo` |
+| [ ] | 2.5 | Special methods: printing and arithmetic operators | `s05_print_arithmetic.mojo` |
+| [ ] | 2.6 | Comparisons, truthiness and subscripts | `s06_compare_bool_getitem.mojo` |
+| [ ] | 2.7 | Traits: contracts and generic functions | `s07_traits.mojo` |
+| [ ] | 2.8 | Default implementations and trait composition with `&` | `s08_trait_defaults.mojo` |
+| [ ] | 2.9 | Enums: a fixed set of named cases | `s09_enums.mojo` |
+| [ ] | 2.10 | Unions: cases that carry data | `s10_unions.mojo` |
+| [ ] | 2.11 | Raising and handling errors | `s11_errors.mojo` |
+| [ ] | 2.12 | Typed errors and multiple error conditions | `s12_typed_errors.mojo` |
+| [ ] | 2.13 | Handling several error types: typed `except` clauses | `s13_typed_except.mojo` |
+| [ ] | 2.14 | `Never`, parametric raises, and mixing error styles | `s14_never_raises.mojo` |
+| [ ] | 2.15 | Context managers | `s15_context_managers.mojo` |
+| [ ] | 2.16 | Modules and packages | `s16_packages.mojo`, `s16_geometry/` |
+| [ ] | 2.17 | Writing and running tests | `tests/test_s17_shapes.mojo` |
 
 File names are suggestions. Keep them as valid identifiers (letters, digits, `_`, no leading digit) so they stay importable.
 

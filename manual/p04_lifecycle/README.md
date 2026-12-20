@@ -20,20 +20,21 @@ Guide: [Part 4](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-4)
 
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
-| [ ] | 4.1 | The lifecycle at a glance | `s01_lifecycle.mojo` |
-| [ ] | 4.2 | Initializers, `out self`, and the two kinds of initialization | `s02_initializers_out_self.mojo` |
-| [ ] | 4.3 | `@fieldwise_init`, overloads, and delegation | `s03_fieldwise_init_overloads.mojo` |
-| [ ] | 4.4 | Implicit conversion and braced initializer lists | `s04_implicit_conversion_braced.mojo` |
-| [ ] | 4.5 | Copying: `Copyable`, `.copy()`, and `ImplicitlyCopyable` | `s05_copying_copyable_copy.mojo` |
-| [ ] | 4.6 | Moving: the `^` sigil and the move initializer | `s06_moving_sigil_move.mojo` |
-| [ ] | 4.7 | Choosing movability: default, move-only, immovable | `s07_choosing_movability_default.mojo` |
-| [ ] | 4.8 | Destruction: `__deinit__` and ASAP | `s08_destruction_deinit_asap.mojo` |
-| [ ] | 4.9 | Inside a deinitializer: field order and moving out of fields | `s09_inside_deinitializer_field.mojo` |
-| [ ] | 4.10 | Custom deinitializers for resources (RAII) | `s10_custom_deinitializers_resources.mojo` |
-| [ ] | 4.11 | Explicit lifetime extension with `_ = x` | `s11_explicit_lifetime_extension.mojo` |
-| [ ] | 4.12 | Explicit destruction: `not Deinitable` | `s12_explicit_destruction_not.mojo` |
-| [ ] | 4.13 | Parameterized code and explicit destruction | `s13_parameterized_code_explicit.mojo` |
-| [ ] | 4.14 | Worked example: a heap-owning buffer | `s14_worked_example_heap.mojo` |
+| [ ] | 4.1 | The lifecycle at a glance | `s01_overview.mojo` |
+| [ ] | 4.2 | Initializers, `out self`, and the two kinds of initialization | `s02_initializers.mojo` |
+| [ ] | 4.3 | `@fieldwise_init`, overloads, and delegation | `s03_init_overloads.mojo` |
+| [ ] | 4.4 | Implicit conversion and braced initializer lists | `s04_implicit_conversion.mojo` |
+| [ ] | 4.5 | Copying: `Copyable`, `.copy()`, and `ImplicitlyCopyable` | `s05_copying.mojo` |
+| [ ] | 4.6 | Moving: the `^` sigil and the move initializer | `s06_moving.mojo` |
+| [ ] | 4.7 | Choosing movability: default, move-only, immovable | `s07_movability.mojo` |
+| [ ] | 4.8 | Destruction: `__deinit__` and ASAP | `s08_deinit_asap.mojo` |
+| [ ] | 4.9 | Inside a deinitializer: field order and moving out of fields | `s09_inside_deinit.mojo` |
+| [ ] | 4.10 | Custom deinitializers for resources (RAII) | `s10_raii.mojo` |
+| [ ] | 4.11 | Explicit lifetime extension with `_ = x` | `s11_lifetime_extension.mojo` |
+| [ ] | 4.12 | Explicit destruction: `not Deinitable` | `s12_explicit_destroy.mojo` |
+| [ ] | 4.13 | Parameterized code and explicit destruction | `s13_generic_destroy.mojo` |
+| [ ] | 4.14 | Register and trivial types | `s14_register_trivial.mojo` |
+| [ ] | 4.15 | Worked example: a heap-owning buffer | `s15_project_heap_buffer.mojo` |
 
 File names are suggestions. Keep them as valid identifiers (letters, digits, `_`, no leading digit) so they stay importable.
 

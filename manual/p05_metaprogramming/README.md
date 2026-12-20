@@ -21,20 +21,21 @@ Guide: [Part 5](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-5)
 
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
-| [ ] | 5.1 | Parameters vs arguments | `s01_parameters_arguments.mojo` |
-| [ ] | 5.2 | `comptime` constants and compile-time evaluation | `s02_comptime_constants_compile.mojo` |
-| [ ] | 5.3 | `comptime if` and `comptime for` | `s03_comptime_if_comptime.mojo` |
-| [ ] | 5.4 | Parameterized functions: type and value parameters | `s04_parameterized_functions_type.mojo` |
-| [ ] | 5.5 | Parameterized structs, `Self.T`, and `comptime` members | `s05_parameterized_structs_self.mojo` |
-| [ ] | 5.6 | Parameter declarations: defaults, keywords, `//`, variadics | `s06_parameter_declarations_defaults.mojo` |
-| [ ] | 5.7 | Traits as bounds, `Some[Trait]`, and safe downcasting | `s07_traits_as_bounds.mojo` |
-| [ ] | 5.8 | Conditional conformance and `where` on methods | `s08_conditional_conformance_where.mojo` |
-| [ ] | 5.9 | Constraints and `comptime assert` | `s09_constraints_comptime_assert.mojo` |
-| [ ] | 5.10 | Materialization and lookup tables | `s10_materialization_lookup_tables.mojo` |
-| [ ] | 5.11 | Parameterized `comptime`, unbound types, and automatic parameterization | `s11_parameterized_comptime_unbound.mojo` |
-| [ ] | 5.12 | Reflection | `s12_reflection.mojo` |
-| [ ] | 5.13 | Compile-time defines, platform checks, and `debug_assert` | `s13_compile_time_defines.mojo` |
-| [ ] | 5.14 | Worked example: a SIMD vector type | `s14_worked_example_simd.mojo` |
+| [ ] | 5.1 | Parameters vs arguments | `s01_params_vs_args.mojo` |
+| [ ] | 5.2 | `comptime` constants and compile-time evaluation | `s02_comptime_values.mojo` |
+| [ ] | 5.3 | `comptime if` and `comptime for` | `s03_comptime_if_for.mojo` |
+| [ ] | 5.4 | Parameterized functions: type and value parameters | `s04_generic_functions.mojo` |
+| [ ] | 5.5 | Parameterized structs, `Self.T`, and `comptime` members | `s05_generic_structs.mojo` |
+| [ ] | 5.6 | Parameter declarations: defaults, keywords, `//`, variadics | `s06_param_declarations.mojo` |
+| [ ] | 5.7 | Traits as bounds, `Some[Trait]`, and safe downcasting | `s07_trait_bounds.mojo` |
+| [ ] | 5.8 | Conditional conformance and `where` on methods | `s08_conditional_conformance.mojo` |
+| [ ] | 5.9 | Constraints and `comptime assert` | `s09_comptime_assert.mojo` |
+| [ ] | 5.10 | Conditional types and custom constraint messages | `s10_conditional_types.mojo` |
+| [ ] | 5.11 | Materialization and lookup tables | `s11_lookup_tables.mojo` |
+| [ ] | 5.12 | Parameterized `comptime`, unbound types, and automatic parameterization | `s12_comptime_aliases.mojo` |
+| [ ] | 5.13 | Reflection | `s13_reflection.mojo` |
+| [ ] | 5.14 | Compile-time defines, platform checks, and `debug_assert` | `s14_defines_debug_assert.mojo` |
+| [ ] | 5.15 | Worked example: a SIMD vector type | `s15_project_simd_vector.mojo` |
 
 File names are suggestions. Keep them as valid identifiers (letters, digits, `_`, no leading digit) so they stay importable.
 

@@ -2,7 +2,7 @@
 
 This part teaches the everyday core of Mojo: program structure, variables, the built-in types, operators, control flow, functions, and the basics of raising errors. Mojo looks like Python, but it is statically typed and compiled, so many small Python habits produce compile errors. Learning those differences now saves hours later.
 
-_Estimated time: 5–7 hours · Prerequisites: none (Mojo 1.2.0 installed and `mojo` on your PATH)_
+_Estimated time: 5–7 hours · Prerequisites: none (Mojo 1.3.0 installed and `mojo` on your PATH)_
 
 Guide: [Part 1](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-1)
 
@@ -19,7 +19,7 @@ Guide: [Part 1](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-1)
 
 ## Steps
 
-All 14 steps are written. Run a file from `manual/` with `pixi run mojo run p01_basics/s01_hello.mojo`.
+All 15 steps are written. Run a file from `manual/` with `pixi run mojo run p01_basics/s01_hello.mojo`.
 
 | Done | Step | Topic | File |
 |:---:|---|---|---|
@@ -34,9 +34,10 @@ All 14 steps are written. Run a file from `manual/` with `pixi run mojo run p01_
 | [✓] | 1.9 | Operators | `s09_operators.mojo` |
 | [✓] | 1.10 | Control flow: if, while, for | `s10_control_flow.mojo` |
 | [✓] | 1.11 | Pattern matching: match, if case, while case | `s11_match.mojo` |
-| [✓] | 1.12 | Functions and arguments | `s12_functions.mojo` |
-| [✓] | 1.13 | Raising and non-raising functions | `s13_raises.mojo` |
-| [✓] | 1.14 | Putting it together, and Python habits to unlearn | `s14_wrap_up.mojo` |
+| [✓] | 1.12 | Early exits with `guard` | `s12_guard.mojo` |
+| [✓] | 1.13 | Functions and arguments | `s13_functions.mojo` |
+| [✓] | 1.14 | Raising and non-raising functions | `s14_raises.mojo` |
+| [✓] | 1.15 | Putting it together, and Python habits to unlearn | `s15_project_wrap_up.mojo` |
 
 ## Notes
 

@@ -22,18 +22,19 @@ Guide: [Part 9](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-9)
 |:---:|---|---|---|
 | [ ] | 9.1 | Finding your way around the standard library | `s01_std_map.mojo` |
 | [ ] | 9.2 | List methods, Span and sort | `s02_list_span_sort.mojo` |
-| [ ] | 9.3 | Deque, BinaryHeap and Counter | `s03_deque_heap.mojo` |
+| [ ] | 9.3 | Deque, BinaryHeap and Counter | `s03_deque_heap_counter.mojo` |
 | [ ] | 9.4 | Dict, Set and BitSet in practice | `s04_dict_set_bitset.mojo` |
 | [ ] | 9.5 | The string toolkit | `s05_strings.mojo` |
-| [ ] | 9.6 | Iterators: std.iter and std.itertools | `s06_iter.mojo` |
-| [ ] | 9.7 | Math, bits and special values | `s07_math_bit.mojo` |
+| [ ] | 9.6 | Iterators: std.iter and std.itertools | `s06_iterators.mojo` |
+| [ ] | 9.7 | Math, bits and special values | `s07_math_bits.mojo` |
 | [ ] | 9.8 | Random numbers and clocks | `s08_random_time.mojo` |
 | [ ] | 9.9 | SIMD loops with vectorize | `s09_vectorize.mojo` |
 | [ ] | 9.10 | Files, paths and temporary directories | `s10_files_paths.mojo` |
-| [ ] | 9.11 | Arguments, environment and subprocesses | `s11_process_env.mojo` |
-| [ ] | 9.12 | Variant, hashing, base64 and logging | `s12_utils.mojo` |
-| [ ] | 9.13 | Property-based tests with std.testing.prop | `s13_property_tests.mojo` |
-| [ ] | 9.14 | Benchmarking with std.benchmark | `s14_benchmark.mojo` |
+| [ ] | 9.11 | Errors from the OS: `IOError` and `IOErrorKind` | `s11_io_errors.mojo` |
+| [ ] | 9.12 | Arguments, environment and subprocesses | `s12_process_env.mojo` |
+| [ ] | 9.13 | Variant, hashing, base64 and logging | `s13_variant_hash_log.mojo` |
+| [ ] | 9.14 | Property-based tests and checking errors | `tests/test_s14_properties.mojo` |
+| [ ] | 9.15 | Benchmarking with std.benchmark | `s15_benchmark.mojo` |
 
 File names are suggestions. Keep them as valid identifiers (letters, digits, `_`, no leading digit) so they stay importable.
 

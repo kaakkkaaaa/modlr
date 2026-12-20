@@ -19,20 +19,21 @@ Guide: [Part 7](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-7)
 
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
-| [ ] | 7.1 | Overloaded functions and overload resolution | `s01_overloaded_functions_overload.mojo` |
-| [ ] | 7.2 | Positional-only and keyword-only arguments | `s02_positional_only_keyword.mojo` |
-| [ ] | 7.3 | Variadic arguments: `*args`, `*args: *Ts`, and `**kwargs` | `s03_variadic_arguments_args.mojo` |
-| [ ] | 7.4 | Return values and named results with `out` | `s04_return_values_named.mojo` |
-| [ ] | 7.5 | Returning references with `-> ref[origin]` | `s05_returning_references_ref.mojo` |
-| [ ] | 7.6 | Functions as values and function types | `s06_functions_as_values.mojo` |
-| [ ] | 7.7 | Closures and the capture list: `imm` and `mut` | `s07_closures_capture_list.mojo` |
-| [ ] | 7.8 | Owning captures: `var`, `var x^`, and copyable closures | `s08_owning_captures_var.mojo` |
-| [ ] | 7.9 | `ref` captures, empty capture lists, and mixing conventions | `s09_ref_captures_empty.mojo` |
-| [ ] | 7.10 | Passing closures to higher-order functions | `s10_passing_closures_higher.mojo` |
-| [ ] | 7.11 | Lambda expressions | `s11_lambda_expressions.mojo` |
-| [ ] | 7.12 | Thin functions as compile-time parameters | `s12_thin_functions_as.mojo` |
-| [ ] | 7.13 | Parametric `raises` for higher-order functions | `s13_parametric_raises_higher.mojo` |
-| [ ] | 7.14 | Worked example: a small functional toolkit | `s14_worked_example_small.mojo` |
+| [ ] | 7.1 | Overloaded functions and overload resolution | `s01_overloads.mojo` |
+| [ ] | 7.2 | Positional-only and keyword-only arguments | `s02_positional_keyword.mojo` |
+| [ ] | 7.3 | Variadic arguments: `*args`, `*args: *Ts`, and `**kwargs` | `s03_variadics.mojo` |
+| [ ] | 7.4 | Return values and named results with `out` | `s04_named_results.mojo` |
+| [ ] | 7.5 | Returning references with `-> ref[origin]` | `s05_ref_returns.mojo` |
+| [ ] | 7.6 | Functions as values and function types | `s06_function_values.mojo` |
+| [ ] | 7.7 | Closures and the capture list: `imm` and `mut` | `s07_closures.mojo` |
+| [ ] | 7.8 | Owning captures: `var`, `var x^`, and copyable closures | `s08_owning_captures.mojo` |
+| [ ] | 7.9 | `ref` captures, empty capture lists, and mixing conventions | `s09_ref_captures.mojo` |
+| [ ] | 7.10 | Passing closures to higher-order functions | `s10_higher_order.mojo` |
+| [ ] | 7.11 | Lambda expressions | `s11_lambdas.mojo` |
+| [ ] | 7.12 | Lambda type inference | `s12_lambda_inference.mojo` |
+| [ ] | 7.13 | Thin functions as compile-time parameters | `s13_thin_fn_params.mojo` |
+| [ ] | 7.14 | Parametric `raises` for higher-order functions | `s14_parametric_raises.mojo` |
+| [ ] | 7.15 | Worked example: a small functional toolkit | `s15_project_func_toolkit.mojo` |
 
 File names are suggestions. Keep them as valid identifiers (letters, digits, `_`, no leading digit) so they stay importable.
 

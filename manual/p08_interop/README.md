@@ -19,19 +19,20 @@ Guide: [Part 8](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-8)
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
 | [ ] | 8.1 | The interop map | `s01_interop_map.mojo` |
-| [ ] | 8.2 | Importing Python modules | `s02_importing_python_modules.mojo` |
-| [ ] | 8.3 | PythonObject and Python collections | `s03_pythonobject_python_collections.mojo` |
-| [ ] | 8.4 | Converting values in both directions | `s04_converting_values_both.mojo` |
-| [ ] | 8.5 | Python exceptions in Mojo | `s05_python_exceptions_mojo.mojo` |
-| [ ] | 8.6 | Using NumPy from Mojo | `s06_using_numpy_mojo.mojo` |
-| [ ] | 8.7 | Calling Mojo from Python: your first extension module | `s07_calling_mojo_python.mojo` |
-| [ ] | 8.8 | Binding Mojo types: constructors, methods and values | `s08_binding_mojo_types.mojo` |
-| [ ] | 8.9 | Keyword and variadic arguments, building, and limits | `s09_keyword_variadic_arguments.mojo` |
-| [ ] | 8.10 | Strategy: porting Python code to Mojo | `s10_strategy_porting_python.mojo` |
-| [ ] | 8.11 | Calling C: types and external_call | `s11_calling_c_types.mojo` |
-| [ ] | 8.12 | Shared libraries, structs and pointers | `s12_shared_libraries_structs.mojo` |
-| [ ] | 8.13 | Strings and memory: who frees what | `s13_strings_memory_who.mojo` |
-| [ ] | 8.14 | Calling Mojo from C, and a safety checklist | `s14_calling_mojo_c.mojo` |
+| [ ] | 8.2 | Importing Python modules | `s02_python_import.mojo`, `s02_helpers.py` |
+| [ ] | 8.3 | PythonObject and Python collections | `s03_python_object.mojo` |
+| [ ] | 8.4 | Converting values in both directions | `s04_conversions.mojo` |
+| [ ] | 8.5 | Python exceptions in Mojo | `s05_python_exceptions.mojo` |
+| [ ] | 8.6 | Using NumPy from Mojo | `s06_numpy.mojo` |
+| [ ] | 8.7 | Calling Mojo from Python: your first extension module | `s07_mojo_module.mojo`, `s07_use_module.py` |
+| [ ] | 8.8 | Binding Mojo types: constructors, methods and values | `s08_bind_types.mojo`, `s08_use_types.py` |
+| [ ] | 8.9 | Keyword and variadic arguments, building, and limits | `s09_kwargs_build.mojo`, `s09_use_kwargs.py` |
+| [ ] | 8.10 | Strategy: porting Python code to Mojo | `s10_porting.py`, `s10_porting.mojo` |
+| [ ] | 8.11 | Calling C: types and external_call | `s11_external_call.mojo` |
+| [ ] | 8.12 | Shared libraries, structs and pointers | `s12_shared_lib.mojo`, `s12_mathlib.c` |
+| [ ] | 8.13 | Strings and memory: who frees what | `s13_c_strings.mojo`, `s13_strlib.c` |
+| [ ] | 8.14 | Interop safety | `s14_interop_safety.mojo` |
+| [ ] | 8.15 | Calling Mojo from C: exports, handles and callbacks | `s15_mojo_from_c.mojo`, `s15_main.c` |
 
 File names are suggestions. Keep them as valid identifiers (letters, digits, `_`, no leading digit) so they stay importable.
 
