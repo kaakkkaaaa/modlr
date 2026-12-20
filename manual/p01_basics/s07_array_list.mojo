@@ -53,6 +53,7 @@ def main():
         num *= 2;
     print(digits);
 
-
-
-
+    # sort() rearranges a list in place (no import needed)
+    var words: List[String] = ["pear", "fig", "Apple"];
+    sort(words);
+    print(words);

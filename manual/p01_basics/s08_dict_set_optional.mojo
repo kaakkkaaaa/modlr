@@ -16,6 +16,7 @@ def main() raises:
     print(len(capitals), capitals["Hawaii"]);    # [] raises if key missing
     print("Texas" in capitals);
     print(capitals.get("Texas", "unknown"));     # no raise, returns default
+    print(capitals.get("Oregon"), capitals.get("Texas"));   # Optional[String]
 
     for state in capitals:        # keys, in insertion order
         print(state, end="; ");
@@ -29,6 +30,8 @@ def main() raises:
     var empty_scores: Dict[String, Int] = {};
     empty_scores["ada"] = 1;
     print(empty_scores);
+    var lengths = {state: state.byte_length() for state in capitals}
+    print(lengths);
 
     # ----- Set -----
     var i_like  = {"sushi", "ice cream", "tacos", "pho"};
