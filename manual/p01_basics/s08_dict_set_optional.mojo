@@ -55,18 +55,3 @@ def main() raises:
     
     var greeting: Optional[String] = None;
     print(greeting.or_else("Hello"));
-
-    var words : String = "the cat and the hat";
-    var counts : Dict[String, Int] = {};
-    for word in words.split():
-        var key = String(word);
-        counts[key] = counts.get(key, 0) + 1;
-    print("the: ", counts.get("the", 0));
-    print("cat: ", counts.get("cat", 0));
-    print("and: ", counts.get("and", 0));
-    print("hat: ", counts.get("hat", 0));
-
-    var items: List[Int] = [10, 20, 30, 40];
-    print(find_index(items, 30).or_else(-1));    # 2
-    print(find_index(items, 99).or_else(-1));    # -1
-
