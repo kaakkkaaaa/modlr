@@ -6,7 +6,7 @@ _Estimated time: 8–10 hours · Prerequisites: Parts 1–9, a supported GPU (NV
 
 Guide: [Part 10](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-10)
 
-The GPU APIs come from the `max` package, not `std`. Add it before step 10.1: `pixi add "max=26.7.*"` (the stable MAX release that pairs with Mojo 1.2.0).
+The GPU APIs come from the `max` package, not `std`. Add it before step 10.1: `pixi add "max=26.8.*"` (the stable MAX release that pairs with Mojo 1.3.0).
 
 ## Goals
 

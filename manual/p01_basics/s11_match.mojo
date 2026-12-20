@@ -13,11 +13,11 @@ def describe_status(status_code: Int) -> String:
 
 def forecast(temp_celcius: Optional[Int]) -> String:
     match temp_celcius:
-        case .Some(temp) if temp > 20:
+        case .some(temp) if temp > 20:
             return "warm";
-        case .Some(_):
+        case .some(_):
             return "cool";
-        case .None:
+        case .none:
             return "no reading";
 
 def next_reading(mut readings: List[Int]) -> Optional[Int]:
@@ -61,14 +61,14 @@ def main():
 
     # if case: test one pattern and bind its contents
     var reading: Optional[Int] = 25;
-    if case .Some(temp) = reading:
+    if case .some(temp) = reading:
         print("The temperature is", temp);
     else:
         print("No reading");
     
     # while case: loop while the pattern keeps matching
     var readings: List[Int] = [18, 22, 25];
-    while case .Some(temp) = next_reading(readings):
+    while case .some(temp) = next_reading(readings):
         print(temp, end=", ");
     else:
         print("done");
