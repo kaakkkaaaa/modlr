@@ -1,0 +1,49 @@
+[workspace]
+name = "pmpp"
+version = "0.1.0"
+channels = ["https://conda.modular.com/max", "conda-forge"]
+platforms = ["osx-arm64", "linux-64"]   # Mac GPU + Linux/NVIDIA
+
+[dependencies]
+mojo = "1.3.*"
+max = "26.8.*"               # max.gpu: DeviceContext, thread_idx, barrier, ...
+python = "3.12.*"            # needed by google-colab-cli
+
+[pypi-dependencies]
+google-colab-cli = ">=0.8"   # provides the `colab` command
+
+[tasks]
+version = "mojo --version"
+
+# Run one figure on this machine's GPU (Apple GPU on the Mac, NVIDIA on Linux)
+#    pixi run local ch02/vec_add.mojo
+local = { cmd = "mojo run {{ file }}", args = [{ arg = "file", default = "ch02/vec_add.mojo" }] }
+
+# Check what's running on Colab / how many compute units are left
+colab-status = "colab sessions && colab usage"
+
+# Shut the Colab machine down when finished (otherwise it keeps using quota)
+colab-down = "colab stop -s mojo"
+
+# --- Colab NVIDIA GPU workflow --------------------------------------------
+# 1. Start a Colab GPU machine and install the same Mojo/MAX as locally
+#    pixi run colab-up            (T4)
+#    pixi run colab-up L4         (paid GPUs: L4, A100, H100, G4)
+[tasks.colab-up]
+args = [{ arg = "gpu", default = "T4" }]
+cmd = """
+colab new --gpu {{ gpu }} -s mojo &&
+echo '!pip install -q mojo==1.3.0 max==26.8.0' | colab exec -s mojo
+"""
+
+# 2. Upload a whole chapter folder (some figures import sibling *_utils.mojo)
+#    and run one figure in it
+#    pixi run colab-run ch05 fig5_10.mojo
+#    pixi run colab-run ch17 fig17_9.mojo
+[tasks.colab-run]
+args = [{ arg = "chapter", default = "ch02" }, { arg = "file", default = "vec_add.mojo" }]
+cmd = """
+tar czf .colab-upload.tgz {{ chapter }} &&
+colab upload -s mojo .colab-upload.tgz /content/upload.tgz &&
+echo '!cd /content && tar xzf upload.tgz && cd {{ chapter }} && mojo run {{ file }}' | colab exec -s mojo
+"""

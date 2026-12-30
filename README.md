@@ -6,13 +6,14 @@
 
 Speed is the hard part of modern AI software. Python is comfortable to write, and C++ or CUDA is what people reach for when a loop or a kernel has to keep up with the hardware. [Mojo](https://mojolang.org/), from [Modular](https://www.modular.com/), is built to cover both. Its syntax stays close to Python, and the compiler adds static types, SIMD, control over memory, and GPU kernels in the same source file.
 
-Mojo is worth learning because a program can grow from a short example into a kernel that [MAX](https://docs.modular.com/max/) serves, written in one language throughout. This repository is a hands-on introduction, divided into four independent tracks.
+Mojo is worth learning because a program can grow from a short example into a kernel that [MAX](https://docs.modular.com/max/) serves, written in one language throughout. This repository is a hands-on introduction, divided into five independent tracks.
 
 | Track | Source | Mojo | Status |
 |---|---|---|---|
 | [problems/](#gpu-puzzles) | [Mojo GPU Puzzles](https://puzzles.modular.com/) | 1.3.0 | p01–p09 run on 1.3.0. `problems/bonus/` holds p10–p15 drafts in pre-1.0 syntax that does not compile yet |
 | [advent-of-code/](#advent-of-mojo) | [Advent of Mojo](https://advent.mojolang.org/) | 1.3.0 | Chapters 1–12 |
 | [manual/](#mojo-manual-guides) | [Mojo manual](https://mojolang.org/docs/manual/) | 1.3.0 | Part 1 complete, Part 2 through step 2.11 |
+| [pmpp/](#pmpp) | [Programming Massively Parallel Processors](https://github.com/modular/modular/tree/main/max/kernels/examples/pmpp), 5th edition | 1.3.0 | Environment and chapter checklist set up. No figures written yet |
 | [blog/](#blog) | Posts written for Mojo 1.2.0 | 1.2.0 | Five posts: SIMD, axis sums, `TileTensor`, GPU debugging, cloud GPUs |
 
 ```
@@ -20,12 +21,13 @@ Mojo is worth learning because a program can grow from a short example into a ke
 ├── problems/         # one Pixi env per puzzle, plus bonus/
 ├── advent-of-code/   # one shared Pixi env
 ├── manual/           # one shared Pixi env
+├── pmpp/             # one shared Pixi env
 └── blog/             # one folder per post
 ```
 
 ## Before you start
 
-Mojo is installed per folder, through [Pixi](https://pixi.sh/). There is no environment at the repository root. `problems/`, `advent-of-code/`, and `manual/` each download **Mojo 1.3.0** from the [stable MAX channel](https://conda.modular.com/max) the first time you run `pixi install` in that folder. The blog posts are the exception: they were written for 1.2.0.
+Mojo is installed per folder, through [Pixi](https://pixi.sh/). There is no environment at the repository root. `problems/`, `advent-of-code/`, `manual/`, and `pmpp/` each download **Mojo 1.3.0** from the [stable MAX channel](https://conda.modular.com/max) the first time you run `pixi install` in that folder. The blog posts are the exception: they were written for 1.2.0.
 
 ### Install
 
@@ -43,9 +45,9 @@ Mojo is installed per folder, through [Pixi](https://pixi.sh/). There is no envi
    pixi run mojo --version
    ```
 
-   The last command should print `Mojo 1.3.0`. `pixi install` is once per folder. After that, `pixi run mojo` uses the binary from that folder's lock file. Repeat it inside `advent-of-code/`, or inside a single `problems/pXX/` directory, when you move to that track. The tracks do not share an environment, so always `cd` into the folder you are about to run.
+   The last command should print `Mojo 1.3.0`. `pixi install` is once per folder. After that, `pixi run mojo` uses the binary from that folder's lock file. Repeat it inside `advent-of-code/`, inside `pmpp/`, or inside a single `problems/pXX/` directory, when you move to that track. The tracks do not share an environment, so always `cd` into the folder you are about to run.
 
-Each GPU puzzle also installs MAX (`max = "26.8.*"`). A plain `mojo` binary does not include `max.gpu`, so run those kernels with that puzzle's own `pixi run mojo`.
+Each GPU puzzle also installs MAX (`max = "26.8.*"`), and so does `pmpp/`. A plain `mojo` binary does not include `max.gpu`, so run those kernels with that puzzle's own `pixi run mojo`.
 
 `blog/` has no Pixi project. See [Blog](#blog) for how to run those programs.
 
@@ -239,6 +241,29 @@ pixi run mojo build p01_basics/s01_hello.mojo -o build/hello  # build a binary
 
 </details>
 
+## PMPP
+
+Mojo versions of the code figures in *Programming Massively Parallel Processors* (5th edition) by David Kirk, Wen-mei W. Hwu, and Izzat El Hajj, a book that teaches GPU programming with CUDA. The files are named after the figures, so `ch05/fig5_10.mojo` is Figure 5.10. The chapters go from vector addition through convolution, histograms, prefix sum, and sorting to sparse matrices, graph traversal, and attention.
+
+The environment is ready, but no figures are written yet. [pmpp/README.md](pmpp/README.md) has the chapter checklist.
+
+One shared environment covers every chapter, with Mojo 1.3.0, MAX 26.8, and the `colab` command. It lists `linux-64` as well as `osx-arm64`. Install it once, then run its tasks from `pmpp/`:
+
+```bash
+cd pmpp
+pixi install
+```
+
+| Command | What it does |
+|---|---|
+| `pixi run local ch02/vec_add.mojo` | Run one file on this machine's GPU |
+| `pixi run colab-up` | Start a Colab T4 and install Mojo and MAX on it |
+| `pixi run colab-run ch02 vec_add.mojo` | Upload a chapter folder and run one file from it |
+| `pixi run colab-status` | List Colab sessions and the compute units left |
+| `pixi run colab-down` | Stop the Colab machine |
+
+`ch02/vec_add.mojo` is the default for `local` and `colab-run`. It does not exist yet, so both tasks fail until it is added.
+
 ## Blog
 
 Longer write-ups, most with runnable programs beside them. All five were written or updated in November and December 2026 for Mojo 1.2.0 and MAX 26.7, and have not been rechecked on 1.3.0.
@@ -267,4 +292,5 @@ The tools in the debugging post need an NVIDIA GPU. The `TileTensor` post import
 - [Mojo GPU Puzzles](https://puzzles.modular.com/)
 - [Advent of Mojo](https://advent.mojolang.org/)
 - [Mojo manual](https://mojolang.org/docs/manual/)
+- [Modular's PMPP examples](https://github.com/modular/modular/tree/main/max/kernels/examples/pmpp)
 - [GPU programming fundamentals](https://docs.modular.com/mojo/manual/gpu/fundamentals)
