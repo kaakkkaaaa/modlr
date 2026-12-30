@@ -18,16 +18,18 @@ Guide: [Part 2](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-2)
 
 ## Steps
 
+Steps 2.1–2.8 are written. Run a file from `manual/` with `pixi run mojo run p02_structs_traits/s01_first_struct.mojo`.
+
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
-| [ ] | 2.1 | Your first struct | `s01_first_struct.mojo` |
-| [ ] | 2.2 | `@fieldwise_init`, traits in parentheses, and copying | `s02_fieldwise_init.mojo` |
-| [ ] | 2.3 | Methods, `mut self`, static methods and `comptime` members | `s03_methods.mojo` |
-| [ ] | 2.4 | Structs compared to Python classes | `s04_vs_python_class.mojo` |
-| [ ] | 2.5 | Special methods: printing and arithmetic operators | `s05_print_arithmetic.mojo` |
-| [ ] | 2.6 | Comparisons, truthiness and subscripts | `s06_compare_bool_getitem.mojo` |
-| [ ] | 2.7 | Traits: contracts and generic functions | `s07_traits.mojo` |
-| [ ] | 2.8 | Default implementations and trait composition with `&` | `s08_trait_defaults.mojo` |
+| [✓] | 2.1 | Your first struct | `s01_first_struct.mojo` |
+| [✓] | 2.2 | `@fieldwise_init`, traits in parentheses, and copying | `s02_fieldwise_init.mojo` |
+| [✓] | 2.3 | Methods, `mut self`, static methods and `comptime` members | `s03_methods.mojo` |
+| [✓] | 2.4 | Structs compared to Python classes | `s04_vs_python.py`, `s04_vs_python.mojo` |
+| [✓] | 2.5 | Special methods: printing and arithmetic operators | `s05_print_arithmetic.mojo` |
+| [✓] | 2.6 | Comparisons, truthiness and subscripts | `s06_compare_bool_getitem.mojo` |
+| [✓] | 2.7 | Traits: contracts and generic functions | `s07_traits.mojo` |
+| [✓] | 2.8 | Default implementations and trait composition with `&` | `s08_trait_defaults.mojo` |
 | [ ] | 2.9 | Enums: a fixed set of named cases | `s09_enums.mojo` |
 | [ ] | 2.10 | Unions: cases that carry data | `s10_unions.mojo` |
 | [ ] | 2.11 | Raising and handling errors | `s11_errors.mojo` |
