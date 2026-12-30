@@ -18,7 +18,7 @@ Guide: [Part 2](https://claude.ai/artifact/76skpa3yrc1XGsrGXB4qf5#part-2)
 
 ## Steps
 
-Steps 2.1–2.8 are written. Run a file from `manual/` with `pixi run mojo run p02_structs_traits/s01_first_struct.mojo`.
+Steps 2.1–2.9 are written. Run a file from `manual/` with `pixi run mojo run p02_structs_traits/s01_first_struct.mojo`.
 
 | Done | Step | Topic | My file |
 |:---:|---|---|---|
@@ -30,7 +30,7 @@ Steps 2.1–2.8 are written. Run a file from `manual/` with `pixi run mojo run p
 | [✓] | 2.6 | Comparisons, truthiness and subscripts | `s06_compare_bool_getitem.mojo` |
 | [✓] | 2.7 | Traits: contracts and generic functions | `s07_traits.mojo` |
 | [✓] | 2.8 | Default implementations and trait composition with `&` | `s08_trait_defaults.mojo` |
-| [ ] | 2.9 | Enums: a fixed set of named cases | `s09_enums.mojo` |
+| [✓] | 2.9 | Enums: a fixed set of named cases | `s09_enums.mojo` |
 | [ ] | 2.10 | Unions: cases that carry data | `s10_unions.mojo` |
 | [ ] | 2.11 | Raising and handling errors | `s11_errors.mojo` |
 | [ ] | 2.12 | Typed errors and multiple error conditions | `s12_typed_errors.mojo` |
