@@ -1,6 +1,6 @@
 # Mojo Manual
 
-My notes, exercises and progress while working through the Mojo Manual (Mojo **1.2.0**).
+My notes, exercises and progress while working through the Mojo Manual (Mojo **1.3.0**).
 
 - Official manual: <https://mojolang.org/docs/manual/>
 
@@ -17,7 +17,7 @@ pixi run mojo build p01_basics/s01_hello.mojo -o build/hello
 
 ```
 manual/
-├── pixi.toml / pixi.lock   # one env for everything, pinned to mojo 1.2.*
+├── pixi.toml / pixi.lock   # one env for everything, pinned to mojo 1.3.*
 ├── pNN_<topic>/
 │   ├── README.md           # notes, step checklist, checkpoint answers
 │   ├── sNN_<topic>.mojo    # one file per guide step, numbered like the guide (1.12 → s12_)
@@ -34,8 +34,8 @@ manual/
 
 | Part | Topic | Steps | Done | Checkpoint |
 |---|---|:---:|:---:|:---:|
-| 1 | [Language basics](p01_basics/README.md) | 15 | 0 | [ ] |
-| 2 | [Language basics II: structs, traits, errors and packages](p02_structs_traits/README.md) | 17 | 0 | [ ] |
+| 1 | [Language basics](p01_basics/README.md) | 15 | 15 | [ ] |
+| 2 | [Language basics II: structs, traits, errors and packages](p02_structs_traits/README.md) | 17 | 10 | [ ] |
 | 3 | [Value ownership](p03_ownership/README.md) | 15 | 0 | [ ] |
 | 4 | [Value lifecycle](p04_lifecycle/README.md) | 15 | 0 | [ ] |
 | 5 | [Metaprogramming](p05_metaprogramming/README.md) | 15 | 0 | [ ] |
@@ -44,7 +44,7 @@ manual/
 | 8 | [Python and C interop](p08_interop/README.md) | 15 | 0 | [ ] |
 | 9 | [The standard library](p09_stdlib/README.md) | 15 | 0 | [ ] |
 | 10 | [GPU programming](p10_gpu/README.md) | 14 | 0 | [ ] |
-| | **Total** | **150** | **0** | |
+| | **Total** | **150** | **25** | |
 
 Tick steps in each part's README, then update the Done column here.
 
