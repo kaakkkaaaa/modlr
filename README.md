@@ -86,19 +86,32 @@ For a puzzle with several programs, pass the file you want, for example `pixi ru
 
 Everything in `problems/bonus/` is a draft: p10–p15 and the extra p09 programs. They still use pre-1.0 syntax (`alias`, `LayoutTensor`, `from gpu import ...`) and do not compile on 1.3.0 yet.
 
-### Run on an NVIDIA GPU
+### Run with Pixi tasks
 
-Each puzzle's `pixi.toml` also has tasks that send the same file to a cloud GPU with the same Mojo and MAX versions. Colab and Kaggle both need a one-time sign-in, covered in [blog/cloud-gpu-pixi](blog/cloud-gpu-pixi/). Run these from a puzzle folder:
+Each puzzle's `pixi.toml` also has tasks that run the same file on your own GPU or on a cloud NVIDIA GPU, with the same Mojo and MAX versions. Run them from a puzzle folder. Colab and Kaggle both need a one-time sign-in, covered in [blog/cloud-gpu-pixi](blog/cloud-gpu-pixi/).
+
+#### Local
 
 | Command | What it does |
 |---|---|
 | `pixi run local` | Run on this machine's GPU |
+
+#### Colab
+
+| Command | What it does |
+|---|---|
 | `pixi run colab-up` | Start a Colab T4 and install Mojo and MAX on it |
 | `pixi run colab-run` | Upload the puzzle and run it on that machine |
+| `pixi run colab-status` | List Colab sessions and the compute units left |
 | `pixi run colab-down` | Stop the Colab machine, so it does not keep using quota |
+
+#### Kaggle
+
+| Command | What it does |
+|---|---|
 | `pixi run kaggle-run` | Run the puzzle as a batch job on a Kaggle T4 |
 | `pixi run kaggle-status` | List queued and running Kaggle jobs, and the GPU hours left |
-| `pixi run kaggle-compute-sanitizer` | Run the puzzle under NVIDIA `compute-sanitizer` on Kaggle (p01–p09 only) |
+| `pixi run kaggle-compute-sanitizer` | Run the puzzle under NVIDIA `compute-sanitizer` (p01–p09 only) |
 
 The Kaggle tasks go through the shared helper [problems/kaggle_run.py](problems/kaggle_run.py).
 
